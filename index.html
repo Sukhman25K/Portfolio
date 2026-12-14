@@ -1,198 +1,377 @@
 <!DOCTYPE html>
-<html data-bs-theme="light" lang="en">
+<html lang="en">
 <head>
-    <meta charset='utf-8'>
-    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
-    <title>Sukhman Kang</title>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <link rel="icon" type="image/x-icon" href="Assets/favicon-initials.ico">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel='stylesheet' type='text/css' media='screen' href='styles.css'>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sukhman Kang</title>
+  <meta name="description" content="Sukhman Kang: Computer Science student at the University of Leicester, working across software engineering, data and AI.">
+  <meta name="theme-color" content="#04050a">
+  <link rel="canonical" href="https://sukhmankang.dev/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sukhman Kang">
+  <meta property="og:url" content="https://sukhmankang.dev/">
+  <meta property="og:title" content="Sukhman Kang · Software, data &amp; AI">
+  <meta property="og:description" content="Final-year Computer Science student at the University of Leicester, working across software, data and AI. Projects, experience and a black hole.">
+  <meta property="og:image" content="https://sukhmankang.dev/Assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sukhman Kang, next to a glowing black hole">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/x-icon" href="Assets/favicon-initials.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg bg-body-tertiary">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="#Intro" aria-label="Home page intro link">Sukhman Kang</a>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"></div>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+  <header class="hud hud-top">
+    <a href="#launch" class="logo" aria-label="Back to top">SK<span>/</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#crew">About</a>
+      <a href="#trajectory">Journey</a>
+      <a href="#expeditions">Projects</a>
+      <a href="#orbit">Off-world</a>
+      <a href="#transmission">Contact</a>
+    </nav>
+  </header>
 
-      <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="nav navbar-nav ms-auto">
-          <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="#Intro">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#Projects" aria-label="Projects section link">Projects</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#About me" aria-label="About section link">About</a>
-          </li>
-          <li class="nav-item">
-            <button id="btnColourMode" aria-label="Colour theme switcher" onclick="fnColourMode()" type="button" class=" rounded-circle btn btn-light px-1 py-1 mt-1 mx-2"><img id="imgMoon" src="Assets/moon-dark.svg" height="30" alt="Moon icon">
-            </button>
-          </li>
-        </ul>
-      </div>
+  <div class="hud hud-bottom" aria-hidden="true">
+    <div class="hud-clock">
+      <span class="hud-label">Mission time</span>
+      <span id="missionTime">T+ 00:00:00</span>
+      <span class="hud-label">Earth time</span>
+      <span id="earthTime">0 days</span>
     </div>
-  </nav>
-
-  <section id="Intro">
-        <div class="container">
-          <div class="px-4 pt-5 my-5 text-center border-bottom">
-            <h1 class="display-4 fw-bold text-body-emphasis">Hello World!<br> I am Sukhman Kang</h1>
-            <div class="col-lg-6 mx-auto">
-              <p class="lead mb-4">I am a dedicated undergraduate Computer Science student with an enthusiasm for coding and problem-solving. I find joy in saving time and being efficient, for that reason, I find delight in automating as many simple tasks as possible by coding them. Explore my work and let's connect!</p>
-              <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mb-5">
-                <a href="#Projects">
-                  <button type="button" aria-label="View projects button" class="btn btn-secondary btn-lg px-3 me-sm-3" href="#Projects"><img src="Assets/arrow-down-circle.svg" height="35" alt="Arrow down in a circle"></button>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <button type="button" onclick="topFunction()" id="topButton" class="rounded-circle btn btn-info px-2 top-button">
-          <img src="Assets/arrow-up-circle.svg" height="40" alt="Arrow up in circle">
-        </button>
-  </section>
-
-  <section id="Projects">
-      <div class="container text-center">
-        <h1 class="display-5 fw-bold text-body-secondary mb-5">Projects</h1>
-        <div class="row justify-content-center">
-          <div class="col-12 col-lg-6 col-xxl-4 mb-5 d-flex justify-content-center">
-            <div class="card" style="width: 22rem;">
-              <img src="Assets/FlashQuiz-logo.webp" class="card-img-top" alt="Home screen of FlashQuiz">
-              <div class="card-body">
-                <h5 class="card-title">FlashQuiz</h5>
-                <p class="card-text">This was my first coding project as part of my A-Level Computer Science examination where I had to solve one of my client's problems. In this case, I created a revision app with flashcards using Python. I designed the user interface, modelled the database, and wrote all the code as efficiently as possible.
-                </p>
-                <a href="https://github.com/Sukhman25K/FlashQuiz" target="_blank" class="btn btn-primary">View Project</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-lg-6 col-xxl-4 mb-5 d-flex justify-content-center">
-            <div class="card" style="width: 22rem;">
-              <img src="Assets/currency-converter-logo.webp" class="card-img-top" alt="Logo of currency converter with symbols of major currencies">
-              <div class="card-body">
-                <h5 class="card-title">Currency Converter</h5>
-                <p class="card-text">Being a forex trader and global economics admirer, I created a simple Python program with the help of an API (API-Ninjas) to provide real-time exchange rates for a broad range of international currencies. To improve the user interface, I added a plain graphical user interface through Python's built-in library of Tkinter.
-                </p>
-                <a href="https://github.com/Sukhman25K/Currency-Converter" target="_blank" class="btn btn-primary">View Project</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-lg-6 col-xxl-4 mb-5 d-flex justify-content-center">
-            <div class="card" style="width: 22rem;">
-              <img src="Assets/electric-vehicle-image.webp" class="card-img-top" alt="Image of an electric vehicle charging">
-              <div class="card-body">
-                <h5 class="card-title">USA EV Market Share Analysis</h5>
-                <p class="card-text">As part of my A-level economics course, I was required to research the market share of EV manufacturers in the USA. Since I was unable to find any recent data, I decided to analyse a large dataset obtained from the US Government's Open Database and generate my own figures for the EV market share in the USA. Given the vast size of the dataset, I wrote a Python script to analyse the data and extract relevant statistics.
-                </p>
-                <a href="https://github.com/Sukhman25K/USA-Electric-Vehicle-Population-Analysis" target="_blank" class="btn btn-primary">View Project</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-lg-6 col-xxl-4 mb-5 d-flex justify-content-center">
-            <div class="card" style="width: 22rem;">
-              <img src="Assets/stock-price-getter-logo.webp" class="card-img-top" alt="Logo of stock price getter with a candle bars">
-              <div class="card-body">
-                <h5 class="card-title">Stock Price Getter</h5>
-                <p class="card-text">As a financial investor in the equity market, being aware of the current stock prices is essential. For this reason, I created a simple Java application using an API (Alpha Vantage) to deliver stock price data in the U.S. market. 
-                </p>
-                <a href="https://github.com/Sukhman25K/Get-Stock-Price" target="_blank" class="btn btn-primary">View Project</a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="border-bottom">
-          <a class="btn btn-success btn-lg mb-5" href="https://github.com/Sukhman25K?tab=repositories" target="_blank" role="button">View More Projects</a>
-        </div>
-      </div>
-  </section>
-
-  <section id="About me">
-    <h1 class="text-center fw-bold text-body-secondary pt-5">About Me</h1>
-    <div class="container col-xxl-8 px-4 pb-5">
-      
-      <div class="row flex-lg-row align-items-center g-5 mt-5 pb-0">
-        <div class="col-lg-6">
-          <p class="lead">As a devoted undergraduate Computer Science student at the University of Leicester and an aspiring data analyst, I have a strong passion for problem-solving. With nearly seven years of programming experience, I specialise in Python and hold a certification in the language, along with proficiency in Java and web development. Making use of these skills, I created one of my favourite projects which was the FlashQuiz application, developed for my A-Level computer science examinations. In the project, I created a functional user interface integrated with a structured database, illustrating my ability to combine technical skills with creativity.</p>
-        </div>
-        <div class="col-12 col-lg-6 text-md-center">
-          <img src="Assets/about-poster.webp" class="d-block mx-lg-auto img-fluid shadow-lg" alt="Photo with a person working with language names on the side" width="700" height="500" loading="lazy">
-        </div>
-      </div>
-
-      <div class="row flex-lg-row align-items-center g-5">
-
-        <div class="col-lg-6 pt-lg-0 mt-lg-0 mt-5 pt-5 ">
-          <p class="lead">In my part-time role as a customer services representative at Domino's Pizza, I have sharpened foundational skills such as communication and teamwork, both of which are crucial in any position. Clear communication is essential for serving customers effectively, while teamwork enhances collaboration among staff. Through assigned roles and responsibilities, I’ve had the opportunity to develop these skills, understanding that the combination of effective communication and teamwork allows a business to operate at peak efficiency.</p>
-        </div>
-
-        <div class="col-lg-6 pt-5">
-          <h2 class="text-center">My Language Stack</h2>
-          <div class="container img-grid">
-            <div class="image-container">
-              <img class="img-fluid" src="Assets/python-logo.webp" alt="Python logo">
-              <h5 class="hover-text">Python</h5>
-            </div>
-            <div class="image-container">
-              <img class="img-fluid" src="Assets/java-logo.webp" alt="Java logo">
-              <h5 class="hover-text">Java</h5>
-            </div>
-            <div class="image-container">
-              <img class="img-fluid" src="Assets/html-logo.webp" alt="HTML logo">
-              <h5 class="hover-text">HTML</h5>
-            </div>
-            <div class="image-container">
-              <img class="img-fluid" src="Assets/css-logo.webp" alt="CSS logo">
-              <h5 class="hover-text">CSS</h5>
-            </div>
-            <div class="image-container">
-              <img class="img-fluid" src="Assets/javascript-logo.webp" alt="JavaScript logo">
-              <h5 class="hover-text">JavaScript</h5>
-            </div>
-            <div class="image-container">
-              <img class="img-fluid" src="Assets/sql-logo.webp" alt="SQL logo">
-              <h5 class="hover-text">SQL</h5>
-            </div>
-          </div>
-        </div>
-        
-      </div>
-
+    <div class="hud-chapter">
+      <span id="chapterNum">00</span>
+      <span class="hud-bar"><span id="hudProgress"></span></span>
+      <span id="chapterName">Launch</span>
     </div>
-  </section>
+  </div>
 
-  <footer>
-      <div class="container">
-        <footer class="py-3 my-4">
-          <ul class="nav justify-content-center border-bottom pb-3 mb-3">
-            <li class="nav-item"><a href="#Intro" class="nav-link px-2 text-body-secondary" aria-label="Home link">Home</a></li>
-            <li class="nav-item"><a href="#Projects" class="nav-link px-2 text-body-secondary" aria-label="Projects link">Projects</a></li>
-            <li class="nav-item"><a href="#About me" class="nav-link px-2 text-body-secondary" aria-label="About link">About</a></li>
+  <main>
+    <section id="launch" class="launch" data-chapter="00" data-name="Launch">
+      <div class="launch-sticky">
+        <canvas id="blackhole" aria-hidden="true"></canvas>
+        <div class="launch-flash" aria-hidden="true"></div>
+
+        <div class="launch-meta launch-meta-tl mono">
+          <span>Mission log / 2026</span>
+          <span>52.6369° N, 1.1398° W</span>
+        </div>
+        <div class="launch-meta launch-meta-tr mono">
+          <span>Status: <em class="blink">online</em></span>
+          <span>Leicester, UK</span>
+        </div>
+
+        <div class="launch-center">
+        <h1 class="launch-title" aria-label="Sukhman Kang">
+          <span class="line" aria-hidden="true">Sukhman</span>
+          <span class="line" aria-hidden="true">Kang</span>
+        </h1>
+        <p class="launch-sub">
+          Computer Science student working across <em>software, data &amp; AI</em><br>
+          Building tools and digging into numbers, one orbit at a time
+        </p>
+        </div>
+
+        <div class="launch-scroll mono" aria-hidden="true">
+          <span>Scroll to begin descent</span>
+          <span class="launch-scroll-line"></span>
+        </div>
+        <div class="launch-horizon mono" aria-hidden="true">Crossing the event horizon</div>
+        <div class="launch-horizon-sub mono" aria-hidden="true">1 hour here &middot; 7 years on Earth</div>
+      </div>
+    </section>
+
+    <section id="crew" class="chapter crew" data-chapter="01" data-name="Crew manifest">
+      <div class="chapter-head">
+        <span class="chapter-num mono">01</span>
+        <h2 class="chapter-title"><span class="reveal-line"><span>Crew</span></span> <span class="reveal-line"><span><em>manifest</em></span></span></h2>
+      </div>
+
+      <p class="crew-statement" data-words>
+        I'm Sukhman, a final-year Computer Science student at the University of Leicester and an Assistant Technical Specialist at Leicestershire County Council. I like taking something messy and making sense of it, whether that's a dataset with 150,000 rows, a slow public website, or a question nobody has the numbers for yet. And if a task is boring and repeatable, I would rather write the code that does it for me.
+      </p>
+    </section>
+
+    <section id="trajectory" class="chapter trajectory" data-chapter="02" data-name="Trajectory">
+      <div class="chapter-head">
+        <span class="chapter-num mono">02</span>
+        <h2 class="chapter-title"><span class="reveal-line"><span>Flight</span></span> <span class="reveal-line"><span><em>trajectory</em></span></span></h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-path" aria-hidden="true">
+          <span class="timeline-track"></span>
+          <span class="timeline-draw"></span>
+        </div>
+
+        <article class="stop">
+          <span class="stop-dot" aria-hidden="true"></span>
+          <span class="stop-date mono">Sep 2026 - Present</span>
+          <h3>Assistant Technical Specialist</h3>
+          <p class="stop-org">Leicestershire County Council</p>
+          <p>Retained after my placement year, continuing to build forms, workflows and public-facing websites used by council staff and residents</p>
+        </article>
+
+        <article class="stop">
+          <span class="stop-dot" aria-hidden="true"></span>
+          <span class="stop-date mono">Aug 2025 - Aug 2026</span>
+          <h3>Placement Technical Specialist</h3>
+          <p class="stop-org">Leicestershire County Council</p>
+          <ul>
+            <li>Built and maintained 20+ forms and workflows in Granicus, including two that handled 12,000+ submissions in a year</li>
+            <li>Worked on Drupal sites including the council's Coroners site, where API response caching cut 3 seconds off page load</li>
+            <li>Helped develop and test an AI chatbot, getting it past its WCAG accessibility target (95%+)</li>
+            <li>Worked across departments in Agile teams</li>
           </ul>
+        </article>
 
-          <div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4">
-            <p>© Sukhman Kang</p>
-            <ul class="list-unstyled d-flex">
-              <li class="ms-3 px-4"><a class="link-body-emphasis" href="https://github.com/Sukhman25K" target="_blank" aria-label="Github page link"><img id="imgGithub" src="Assets/github-dark.svg" height="40" alt="Github logo icon"></a></li>
-              <li class="ms-3 px-4"><a class="link-body-emphasis" href="https://www.linkedin.com/in/sukhman-kang/" target="_blank" aria-label="LinkedIn profile link"><img id="imgLinkedin" src="Assets/linkedin-dark.svg" height="40" alt="LinkedIn logo icon"></a></li>
-              <li class="ms-3 px-4"><a class="link-body-emphasis" href="mailto:sukhman.25k@gmail.com" aria-label="Email address link"><img id="imgEmail" src="Assets/envelope-at-dark.svg" height="40" alt="Email envlope icon"></a></li>
-            </ul>
-          </div>
-        </footer>
+        <article class="stop">
+          <span class="stop-dot" aria-hidden="true"></span>
+          <span class="stop-date mono">Sep 2023 - Jun 2027</span>
+          <h3>BSc Computer Science</h3>
+          <p class="stop-org">University of Leicester - First Class Honours (predicted)</p>
+          <p>Algorithms, data structures, databases &amp; domain modelling, OOP, software architecture, data analytics and cloud computing</p>
+        </article>
+
+        <article class="stop">
+          <span class="stop-dot" aria-hidden="true"></span>
+          <span class="stop-date mono">Nov 2021 - Present</span>
+          <h3>Customer Services Representative</h3>
+          <p class="stop-org">Domino's Pizza</p>
+          <p>Process and manage 50 to 100 orders a day, and managerial cover at peak times for a team of 15. Where I learned to stay calm under pressure</p>
+        </article>
+
+        <article class="stop stop-future">
+          <span class="stop-dot" aria-hidden="true"></span>
+          <span class="stop-date mono">Summer 2027 - ?</span>
+          <h3>Next destination</h3>
+          <p>Graduating in 2027 and exploring opportunities across software engineering, AI/ML and data engineering. If your team is building something interesting, <a href="#transmission">send a signal</a></p>
+        </article>
       </div>
+    </section>
 
-  </footer>
+    <section id="expeditions" class="expeditions" data-chapter="03" data-name="Expeditions">
+      <div class="expeditions-pin">
+        <div class="chapter-head expeditions-head">
+          <span class="chapter-num mono">03</span>
+          <h2 class="chapter-title"><span class="reveal-line"><span>Expeditions</span></span></h2>
+          <p class="expeditions-hint mono">Worlds I've built. Keep scrolling</p>
+        </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-  <script src='main.js'></script>
-  
+        <div class="track">
+          <article class="world world-featured" style="--h1:#ff8a3d; --h2:#7a1fa2; --h3:#14051f;">
+            <div class="planet planet-ringed" aria-hidden="true"><span class="planet-ring"></span></div>
+            <div class="world-body">
+              <span class="world-id mono">SG-01 · Featured</span>
+              <h3>Song Guesser</h3>
+              <p>A full-stack song-guessing quiz. When Deezer's CDN blocked my production server's IP, I wrote a Cloudflare Worker reverse proxy to route requests through a different edge network. Quizzes are generated on the server, genre data is cached for 24 hours, and a custom audio player limits playback by difficulty, which no library could do.</p>
+              <ul class="tags mono"><li>React</li><li>Vite</li><li>Tailwind</li><li>Node.js</li><li>Express</li><li>Cloudflare Workers</li></ul>
+              <div class="world-links">
+                <a class="btn" href="https://song-guesser-liard.vercel.app" target="_blank" rel="noopener">Play it ↗</a>
+                <a class="btn btn-ghost" href="https://github.com/Sukhman25K/Song-Guesser" target="_blank" rel="noopener">Source ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="world" style="--h1:#7fe0c4; --h2:#1d6f8a; --h3:#04121c;">
+            <div class="planet" aria-hidden="true"></div>
+            <div class="world-body">
+              <span class="world-id mono">EV-02</span>
+              <h3>USA EV Market Share</h3>
+              <p>I couldn't find recent figures for an economics project, so I made my own: 150,000+ records from the US Government's open data, crunched with Pandas and plotted with Matplotlib.</p>
+              <ul class="tags mono"><li>Python</li><li>Pandas</li><li>Matplotlib</li></ul>
+              <div class="world-links">
+                <a class="btn btn-ghost" href="https://github.com/Sukhman25K/USA-Electric-Vehicle-Population-Analysis" target="_blank" rel="noopener">Source ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="world" style="--h1:#ffd479; --h2:#b8572a; --h3:#1f0a04;">
+            <div class="planet planet-ringed" aria-hidden="true"><span class="planet-ring"></span></div>
+            <div class="world-body">
+              <span class="world-id mono">FQ-03</span>
+              <h3>FlashQuiz</h3>
+              <p>My first real project, built for a client as part of A-Level Computer Science. A flashcard revision app with user profiles, organised sets and room for 500 cards each. Usability surveys came back at 90% satisfaction.</p>
+              <ul class="tags mono"><li>Python</li><li>SQLite</li><li>Tkinter</li></ul>
+              <div class="world-links">
+                <a class="btn btn-ghost" href="https://github.com/Sukhman25K/FlashQuiz" target="_blank" rel="noopener">Source ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="world" style="--h1:#9fb7ff; --h2:#3b3fa8; --h3:#070820;">
+            <div class="planet" aria-hidden="true"></div>
+            <div class="world-body">
+              <span class="world-id mono">CC-04</span>
+              <h3>Currency Converter</h3>
+              <p>Live exchange rates for a wide range of currencies, pulled from API-Ninjas and wrapped in a simple Tkinter interface.</p>
+              <ul class="tags mono"><li>Python</li><li>REST API</li><li>Tkinter</li></ul>
+              <div class="world-links">
+                <a class="btn btn-ghost" href="https://github.com/Sukhman25K/Currency-Converter" target="_blank" rel="noopener">Source ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="world" style="--h1:#ff9b9b; --h2:#9c2343; --h3:#1a040a;">
+            <div class="planet" aria-hidden="true"></div>
+            <div class="world-body">
+              <span class="world-id mono">SP-05</span>
+              <h3>Stock Price Getter</h3>
+              <p>A small Java app that fetches current US stock prices from the Alpha Vantage API.</p>
+              <ul class="tags mono"><li>Java</li><li>Alpha Vantage</li></ul>
+              <div class="world-links">
+                <a class="btn btn-ghost" href="https://github.com/Sukhman25K/Get-Stock-Price" target="_blank" rel="noopener">Source ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="world world-more">
+            <div class="world-body">
+              <span class="world-id mono">∞</span>
+              <h3>Uncharted</h3>
+              <p>More experiments, half-finished ideas and things in progress live on GitHub.</p>
+              <div class="world-links">
+                <a class="btn" href="https://github.com/Sukhman25K?tab=repositories" target="_blank" rel="noopener">All repositories ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="orbit" class="orbit" data-chapter="04" data-name="Off-world">
+      <div class="orbit-pin">
+        <div class="chapter-head orbit-head">
+          <span class="chapter-num mono">04</span>
+          <h2 class="chapter-title"><span class="reveal-line"><span>Off</span></span> <span class="reveal-line"><span><em>world</em></span></span></h2>
+          <p class="orbit-hint mono">The things I orbit when I'm not coding</p>
+        </div>
+
+        <div class="orbit-stage">
+          <div class="system" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="rings"></div>
+            <div class="system-spin">
+            </div>
+          </div>
+
+          <div class="cards">
+            <article class="card is-active" data-color="#ffb35c" data-label="Interstellar">
+              <span class="card-idx mono">01 / 06</span>
+              <div class="viz viz-wormhole"><span></span><span></span><span></span></div>
+              <h3>Interstellar &amp; space</h3>
+              <p>I'm fascinated by space exploration, and Interstellar is one of my favourite movies for its story, visuals and attention to scientific detail. It's a big part of what inspired the deep-space setting of this site.</p>
+            </article>
+
+            <article class="card" data-color="#e10600" data-label="Formula 1">
+              <span class="card-idx mono">02 / 06</span>
+              <div class="viz viz-corner">
+                <svg viewBox="0 0 230 90" width="230" height="90" aria-hidden="true">
+                  <path class="corner-edge" d="M0 18 H118 Q176 18 180 62 L182 92"/>
+                  <path class="corner-road" d="M0 18 H118 Q176 18 180 62 L182 92"/>
+                  <path class="corner-kerb" d="M150 33 Q164 40 168 56"/>
+                  <path class="corner-line" d="M0 9 H96 Q150 10 163 37 Q172 58 190 92"/>
+                  <line class="corner-tick" x1="96" y1="3" x2="96" y2="15"/>
+                  <text x="78" y="40">BRAKE</text>
+                  <text x="122" y="58">APEX</text>
+                  <text x="196" y="78">EXIT</text>
+                </svg>
+                <span class="corner-car"></span>
+              </div>
+              <h3>Formula 1</h3>
+              <p>The speed and the thrill are what draw you in, but there's so much more to it: knowing when to brake, hitting the apex, getting the perfect exit, and making the right strategic calls. It's the combination of driver skill, engineering and strategy that makes F1 so fascinating.</p>
+            </article>
+
+            <article class="card" data-color="#e8e2d4" data-label="Chess">
+              <span class="card-idx mono">03 / 06</span>
+              <div class="viz viz-chess"><span class="knight">♞</span></div>
+              <h3>Chess</h3>
+              <p>I love how deceptively simple chess looks. Just 64 squares and 32 pieces, yet the number of possible games is estimated to be around 10¹²⁰. There's something fascinating about a game where even the human mind struggles to comprehend the sheer number of possibilities.</p>
+            </article>
+
+            <article class="card" data-color="#7fe0c4" data-label="Music">
+              <span class="card-idx mono">04 / 06</span>
+              <div class="viz viz-eq"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <h3>Music</h3>
+              <p>There's always something playing. It's also why I built <a href="#expeditions">Song Guesser</a>.</p>
+            </article>
+
+            <article class="card" data-color="#9fb7ff" data-label="Gym">
+              <span class="card-idx mono">05 / 06</span>
+              <div class="viz viz-bar"><span class="plate"></span><span class="plate"></span><span class="bar"></span><span class="plate"></span><span class="plate"></span></div>
+              <h3>Gym</h3>
+              <p>What started as a way to destress has become something much more. I've grown interested in the science behind training, tracking my progress and continually challenging myself. I enjoy seeing what consistent effort and pushing beyond your comfort zone can achieve, both inside and outside the gym.</p>
+            </article>
+
+            <article class="card" data-color="#ff4d5e" data-label="Marvel">
+              <span class="card-idx mono">06 / 06</span>
+              <figure class="viz viz-quote">
+                <blockquote class="quote-text">But what is grief, if not love persevering?</blockquote>
+                <figcaption class="quote-by mono">Vision</figcaption>
+              </figure>
+              <h3>Marvel</h3>
+              <p>I'm a huge Marvel fan, from the individual heroes and their backstories to the interconnected storylines that bring everyone together, there's something about the entire universe that I love.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolkit" data-chapter="05" data-name="Toolkit" aria-label="Skills">
+      <div class="chapter-head">
+        <span class="chapter-num mono">05</span>
+        <h2 class="chapter-title"><span class="reveal-line"><span>On</span></span> <span class="reveal-line"><span><em>board</em></span></span></h2>
+      </div>
+      <div class="marquee" data-dir="1">
+        <div class="marquee-inner">
+          <span>Python</span><span>Java</span><span>JavaScript</span><span>SQL</span><span>HTML</span><span>CSS</span><span>PHP</span><span>Bash</span>
+        </div>
+      </div>
+      <div class="marquee marquee-alt" data-dir="-1">
+        <div class="marquee-inner">
+          <span>React</span><span>Node.js</span><span>Express</span><span>Vite</span><span>Tailwind</span><span>Spring</span><span>Flask</span><span>Pandas</span>
+        </div>
+      </div>
+      <div class="marquee" data-dir="1">
+        <div class="marquee-inner">
+          <span>Docker</span><span>Matplotlib</span><span>Jupyter</span><span>Scrapy</span><span>Cloudflare Workers</span><span>Drupal</span><span>Granicus</span><span>Git</span>
+        </div>
+      </div>
+      <p class="toolkit-note mono">PCEP certified Python programmer · 61.5h full-stack web development bootcamp</p>
+    </section>
+
+    <section id="transmission" class="transmission" data-chapter="06" data-name="Transmission">
+      <span class="chapter-num mono">06 · Open channel</span>
+      <h2 class="transmission-title">
+        <span class="reveal-line"><span>Send a</span></span>
+        <span class="reveal-line"><span><em>signal.</em></span></span>
+      </h2>
+      <p class="transmission-sub">Open to graduate opportunities in software engineering, AI/ML and data engineering, as well as collaborations or a chat about any of the above.</p>
+      <a class="transmission-mail" href="mailto:sukhman.25k@gmail.com">sukhman.25k@gmail.com</a>
+      <ul class="socials">
+        <li><a href="https://github.com/Sukhman25K" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="https://www.linkedin.com/in/sukhman-kang/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+      </ul>
+
+      <footer class="footer mono">
+        <span>© <span id="year">2026</span> Sukhman Kang</span>
+        <span id="dilation">You've been here 0s. On Earth, that's 0 days.</span>
+        <a href="#launch">Return to launch ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>

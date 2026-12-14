@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lost in space - Sukhman Kang</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#04050a">
+  <link rel="icon" type="image/x-icon" href="/Assets/favicon-initials.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --void: #04050a; --ink: #ece6da; --dim: #8a8d98; --amber: #ffb35c; --faint: rgba(236, 230, 218, 0.12); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--void); color: var(--ink); }
+    body {
+      font-family: "Archivo", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+      display: grid; place-items: center; text-align: center; padding: 2rem 1.25rem; overflow: hidden;
+    }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; }
+    .status { color: var(--amber); }
+    .status em { font-style: normal; animation: blink 1.6s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0.2; } }
+
+    .code {
+      margin: 1.6rem 0 0.6rem; display: flex; align-items: center; justify-content: center; gap: 0.08em;
+      font-weight: 900; font-variation-settings: "wdth" 125; line-height: 1;
+      font-size: clamp(6rem, 24vw, 15rem);
+    }
+    .hole { position: relative; width: 0.72em; height: 0.72em; margin: 0 0.06em; }
+    .hole::before, .hole::after { content: ""; position: absolute; left: 50%; top: 50%; border-radius: 50%; }
+    .hole::before { /* accretion disk */
+      width: 2.1em; height: 0.26em; transform: translate(-50%, -50%) rotate(-8deg);
+      background: radial-gradient(closest-side, #ffe2b0, #ffb35c 45%, rgba(194, 65, 12, 0.6) 75%, transparent);
+      filter: blur(2px); opacity: 0.9;
+    }
+    .hole::after { 
+      width: 0.62em; height: 0.62em; transform: translate(-50%, -50%);
+      background: #000;
+      box-shadow: 0 0 0 2px rgba(255, 232, 195, 0.9), 0 0 24px 4px rgba(255, 179, 92, 0.7), 0 0 80px 20px rgba(255, 120, 40, 0.25);
+      animation: breathe 4s ease-in-out infinite;
+    }
+    @keyframes breathe { 50% { box-shadow: 0 0 0 2px rgba(255, 232, 195, 1), 0 0 34px 8px rgba(255, 179, 92, 0.85), 0 0 110px 30px rgba(255, 120, 40, 0.3); } }
+
+    h1 { margin: 0; font-weight: 800; text-transform: uppercase; font-variation-settings: "wdth" 112; font-size: clamp(1.6rem, 4vw, 2.6rem); }
+    h1 em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; text-transform: none; color: var(--amber); font-size: 1.1em; }
+    p { color: var(--dim); max-width: 30em; margin: 1rem auto 2.2rem; line-height: 1.6; }
+    .btn {
+      display: inline-flex; padding: 0.85rem 1.4rem; border-radius: 99px;
+      background: var(--amber); color: var(--void); text-decoration: none; border: 1px solid var(--amber);
+      transition: background .3s, color .3s;
+    }
+    .btn:hover, .btn:focus-visible { background: transparent; color: var(--amber); }
+    .btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <main>
+    <div class="mono status">Signal lost <em>searching</em></div>
+    <div class="code" aria-label="404">4<span class="hole" aria-hidden="true"></span>4</div>
+    <h1>Lost in <em>space</em></h1>
+    <p>This page drifted past the event horizon, or it never existed. Either way, there's nothing out here but stars.</p>
+    <a class="btn mono" href="/">Return to launch ↑</a>
+  </main>
+
+  <script>
+    (() => {
+      const c = document.getElementById('stars'), ctx = c.getContext('2d');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let w, h, dpr;
+      const stars = Array.from({ length: innerWidth < 760 ? 160 : 320 }, () => ({
+        x: Math.random(), y: Math.random(), z: Math.random() * 0.8 + 0.2, t: Math.random(),
+      }));
+      function resize() {
+        dpr = Math.min(devicePixelRatio || 1, 2);
+        w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr;
+      }
+      function frame() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of stars) {
+          if (!still) { s.x -= 0.00006 * s.z; if (s.x < 0) s.x += 1; }
+          const a = s.z * 0.9, size = s.z * 1.8 * dpr;
+          ctx.fillStyle = s.t > 0.85 ? `rgba(255,200,150,${a})` : s.t > 0.7 ? `rgba(170,200,255,${a})` : `rgba(236,230,218,${a})`;
+          ctx.fillRect(s.x * w, s.y * h, size, size);
+        }
+        if (!still) requestAnimationFrame(frame);
+      }
+      resize(); addEventListener('resize', () => { resize(); if (still) frame(); });
+      frame();
+    })();
+  </script>
+</body>
+</html>
